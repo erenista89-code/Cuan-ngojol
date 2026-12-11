@@ -1,0 +1,6 @@
+{
+  "name": "CatatOjol",
+  "description": "Aplikasi pencatat pendapatan harian pengemudi ojek online (Gojek, Grab, inDrive, ShopeeFood) dengan login pengguna dan riwayat pendapatan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

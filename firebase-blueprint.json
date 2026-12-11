@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "EarningRecord": {
+      "title": "EarningRecord",
+      "description": "Catatan pendapatan harian pengemudi ojek online (Gojek, Grab, inDrive, ShopeeFood).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID pengguna Firebase pemilik catatan."
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["GOJEK", "GRAB", "INDRIVE", "SHOPEE_FOOD"],
+          "description": "Platform layanan ojol."
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Pendapatan kotor dalam Rupiah (> 0)."
+        },
+        "bonusAmount": {
+          "type": "integer",
+          "description": "Bonus, tips, atau insentif dalam Rupiah (>= 0)."
+        },
+        "expenseAmount": {
+          "type": "integer",
+          "description": "Pengeluaran operasional seperti bensin atau parkir dalam Rupiah (>= 0)."
+        },
+        "orderCount": {
+          "type": "integer",
+          "description": "Jumlah order atau perjalanan yang diselesaikan (>= 1)."
+        },
+        "dateMillis": {
+          "type": "integer",
+          "description": "Tanggal pencatatan dalam milidetik epoch."
+        },
+        "note": {
+          "type": "string",
+          "description": "Catatan tambahan opsional."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan server (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan server (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "platform",
+        "amount",
+        "bonusAmount",
+        "expenseAmount",
+        "orderCount",
+        "dateMillis",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/earnings/{earningId}": {
+      "schema": {
+        "$ref": "#/entities/EarningRecord"
+      },
+      "description": "Subkoleksi catatan pendapatan harian yang terisolasi per pengguna."
+    }
+  }
+}
